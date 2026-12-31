@@ -1,0 +1,20 @@
+const {chromium}=require('playwright');
+(async()=>{
+ const browser=await chromium.launch({args:['--use-gl=swiftshader','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--no-sandbox']});
+ const page=await browser.newPage({viewport:{width:1366,height:768}});
+ page.on('console',m=>console.log('C:',m.text().slice(0,200)));
+ await page.goto('file://'+process.cwd()+'/test.html');
+ await page.waitForTimeout(600);await page.click('#tNew');await page.waitForTimeout(500);
+ await page.evaluate(()=>{startDive(1)});await page.waitForTimeout(1500);
+ await page.evaluate(()=>{P.points=5;
+  for(const t of ['mousedown','mouseup','click','pointerdown','pointerup'])addEventListener(t,e=>console.log(t,e.target.tagName+'#'+e.target.id,e.defaultPrevented),true);
+  window._tc=treeClick;treeClick=function(n,r){console.log('treeClick',n.id,r,P.points,canAlloc(n.id));return window._tc(n,r)}});
+ await page.keyboard.press('KeyP');await page.waitForTimeout(400);
+ const n=await page.evaluate(()=>{const cv=document.getElementById('tree');const rc=cv.getBoundingClientRect();const n=TREE.nodes.filter(n=>!treeHas(n.id)&&canAlloc(n.id))[0];return{id:n.id,x:rc.left+(n.x-TV.cx)*TV.s+TV.w/2,y:rc.top+(n.y-TV.cy)*TV.s+TV.h/2}});
+ console.log(JSON.stringify(n));
+ await page.mouse.move(n.x,n.y);await page.waitForTimeout(100);
+ console.log('hover',await page.evaluate(()=>TV.hover&&TV.hover.id));
+ await page.mouse.down();await page.mouse.up();await page.waitForTimeout(200);
+ console.log(await page.evaluate(()=>[P.tree.length,P.points]));
+ await browser.close();
+})();

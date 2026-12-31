@@ -1,0 +1,11 @@
+node_modules/
+dist/
+test/test.html
+test/*.png
+test/*.raw
+test/*.pcm
+test/*.log
+test/*_report.json
+.DS_Store
+__pycache__/
+*.pyc

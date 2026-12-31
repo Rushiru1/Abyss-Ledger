@@ -1,0 +1,17 @@
+{
+  "name": "lantern-abyss",
+  "version": "1.0.0",
+  "description": "A browser action RPG (Path of Exile / Diablo style) with painted 2D characters in a 3D world. Plain JavaScript, no assets.",
+  "private": true,
+  "scripts": {
+    "build": "python3 tools/build.py",
+    "index": "python3 tools/index.py",
+    "test:audio": "cd test && node t_audio2.js && node t_music5.js"
+  },
+  "dependencies": {
+    "three": "0.128.0"
+  },
+  "devDependencies": {
+    "playwright": "^1.40.0"
+  }
+}
