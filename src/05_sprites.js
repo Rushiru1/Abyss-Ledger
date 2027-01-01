@@ -128,7 +128,7 @@ function playerSprite(){
  if(eq.chest)p.a=shade(RAR[eq.chest.rar].c,.62);
  const x={look:'player',wp,cape:!!eq.amulet,plate:!!eq.chest&&eq.chest.rar>=2,quiver:wp==='bow',helm:eq.helm?shade(RAR[eq.helm.rar].c,.75):null,shield:oh&&oh.type==='shield'?shade(RAR[oh.rar].c,.8):null,legc:eq.boots?shade(RAR[eq.boots.rar].c,.55):null,tome:oh&&oh.type==='tome'};
  p.c=mh?RAR[mh.rar].c:'#ffd27a';p.w=mh?shade('#cfd6e6',1+(mh.rar)*.03):'#cfd6e6';
- const key='pl4:'+[wp,eq.chest&&eq.chest.rar,eq.helm&&eq.helm.rar,oh&&oh.type+oh.rar,eq.boots&&eq.boots.rar,eq.amulet?1:0,mh&&mh.rar].join(',');
+ const key='pl5:'+[wp,eq.chest&&eq.chest.rar,eq.helm&&eq.helm.rar,oh&&oh.type+oh.rar,eq.boots&&eq.boots.rar,eq.amulet?1:0,mh&&mh.rar].join(',');
  return makeSprite('humanoid',p,x,key);
 }
 function minionSprite(mk){const t=MIN[mk];
