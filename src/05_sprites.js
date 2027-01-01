@@ -124,11 +124,11 @@ function playerSprite(){
  const eq=P.eq,mh=eq.mh,oh=eq.oh;
  const wp=mh?({sword:'sword',axe:'axe',mace:'mace',dagger:'dagger',greatsword:'greatsword',warhammer:'warhammer',bow:'bow',staff:'staff',wand:'wand'})[mh.type]:'none';
  const p=Object.assign({},PAL.player);
- p.b='#6b5646';p.boot='#3f2c22';p.c2='#8a2a3a';
+ p.b='#7a6a5c';p.boot='#4a352c';p.c2='#c43a4a';
  if(eq.chest)p.a=shade(RAR[eq.chest.rar].c,.62);
  const x={look:'player',wp,cape:!!eq.amulet,plate:!!eq.chest&&eq.chest.rar>=2,quiver:wp==='bow',helm:eq.helm?shade(RAR[eq.helm.rar].c,.75):null,shield:oh&&oh.type==='shield'?shade(RAR[oh.rar].c,.8):null,legc:eq.boots?shade(RAR[eq.boots.rar].c,.55):null,tome:oh&&oh.type==='tome'};
  p.c=mh?RAR[mh.rar].c:'#ffd27a';p.w=mh?shade('#cfd6e6',1+(mh.rar)*.03):'#cfd6e6';
- const key='pl3:'+[wp,eq.chest&&eq.chest.rar,eq.helm&&eq.helm.rar,oh&&oh.type+oh.rar,eq.boots&&eq.boots.rar,eq.amulet?1:0,mh&&mh.rar].join(',');
+ const key='pl4:'+[wp,eq.chest&&eq.chest.rar,eq.helm&&eq.helm.rar,oh&&oh.type+oh.rar,eq.boots&&eq.boots.rar,eq.amulet?1:0,mh&&mh.rar].join(',');
  return makeSprite('humanoid',p,x,key);
 }
 function minionSprite(mk){const t=MIN[mk];
